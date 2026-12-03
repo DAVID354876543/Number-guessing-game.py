@@ -1,0 +1,63 @@
+
+number = 44
+attempts = 5
+count = 0
+guess = 0
+
+
+print("========================================================")
+print("============Welcome to my $500 Guessing Game============")
+print("========================================================")
+
+print("As the name implies, this is a number guessing game\n ")
+print("PLAY TO WIN A PRIZE OF $500\n")
+
+print("NOW ENTER YOUR NAME\n")
+name = str(input("Enter your name Contestant #1:"))
+print()
+print("==========================================================================================")
+print("THE RULES FOR THIS GAME ARE AS FOLLOWS:")
+print("You will have 5 attempts to guess a random number between 1 and 50.\n")
+print("IF YOU WIN, YOU GET $500 STRAIGHT TO YOUR BANK ACCOUNT\n")
+print("BUT IF YOU LOSE, YOU WALK HOME WITH NOTHING\n")
+print("==========================================================================================")
+print("========NOW LET THE GAMES BEGIN=======")
+print()
+
+while count < attempts and guess != number:
+    guess = int(input("Your guess: "))
+    count = count + 1
+
+    if guess == number:
+        print()
+        print(" Correct! ", name, "! You guessed it in", count, "attempt(s)!")
+        print("Well done, ", name, "! You have won $500! Check your bank account for the prize.")
+    else:
+        if guess > number:
+            difference = guess - number
+        else:
+            difference = number - guess
+
+        if difference >= 20:
+            print("Ice cold! You are very far away.")
+        elif difference >= 10:
+            print("Cold. Still quite a distance to go.")
+        elif difference >= 5:
+            print("Warm! Getting closer...")
+        else:
+            print("Hot! Almost there!")
+
+        remaining_lives = attempts - count
+        if remaining_lives > 0:
+            print("Lives left: ", end="")
+            for i in range(remaining_lives):
+                print("❤️ ", end="")
+            print()
+            print()
+
+if guess != number:
+    print("========================================================")
+    print("Game over! You used all 5 attempts.")
+    print("The secret number was:", number)
+    print("Sorry, ", name, "! You lost $500. Better luck next time!")
+    print("========================================================")
